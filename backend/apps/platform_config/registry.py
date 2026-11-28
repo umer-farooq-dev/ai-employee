@@ -198,6 +198,15 @@ SETTINGS = [
     Setting("seo.og_image", "image", "", "Default social share image", "seo_email"),
     Setting("seo.analytics_ids", "list", [], "Analytics tracking IDs", "seo_email", help="Google tag IDs, e.g. G-XXXX"),
     Setting(
+        "seo.head_code",
+        "textarea",
+        "",
+        "Extra code in the website <head>",
+        "seo_email",
+        help="Tracking or verification scripts from other services (traffic trackers, site verification). "
+        "Added to every website page as it is; paste only code from services you trust.",
+    ),
+    Setting(
         "seo.allow_indexing",
         "boolean",
         True,
