@@ -162,3 +162,12 @@ def test_accessibility_basics(client):
     html = client.get("/").content.decode()
     assert 'href="#main"' in html and 'id="main"' in html and "prefers-reduced-motion" in html
     assert html.count("<h1") == 1
+
+
+@pytest.mark.django_db
+def test_head_code_from_settings_is_on_every_page(client, set_setting):
+    code = '<script defer src="https://tracker.example/verify.js" data-site="abc"></script>'
+    set_setting("seo.head_code", code)
+    for path in ("/", "/pricing/"):
+        html = client.get(path).content.decode()
+        assert code in html and html.index(code) < html.index("</head>")

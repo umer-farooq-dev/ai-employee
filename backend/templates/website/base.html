@@ -39,6 +39,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ tag|urlencode }}"></script>
   {% endfor %}
   {% if platform.analytics_ids %}<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());{% for tag in platform.analytics_ids %}gtag('config','{{ tag|escapejs }}');{% endfor %}</script>{% endif %}
+  {% if platform.head_code %}{{ platform.head_code|safe }}{% endif %}{# General Settings → SEO & email (Super Admin only) #}
 </head>
 <body class="{% block body_class %}body{% endblock %}">
 <a class="skip-link" href="#main">Skip to content</a>
